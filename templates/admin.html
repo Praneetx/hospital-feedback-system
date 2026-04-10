@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Hospital Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='templates.css') }}">
+    <style>
+        :root {
+            --font-display: Georgia, serif;
+            --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+<body class="admin-page">
+    <aside class="admin-sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">🏥</div>
+                <div class="sidebar-logo-text">
+                    City General
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+            <div class="sidebar-user-chip">
+                <div class="sidebar-avatar">{{ name[0] | upper }}</div>
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-name">{{ name }}</div>
+                    <div class="sidebar-user-role">Administrator</div>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-nav-label">Management</div>
+            <a href="#" class="sidebar-nav-item active">
+                <span class="sidebar-nav-icon">📋</span>
+                All Feedback
+            </a>
+            <a href="#" class="sidebar-nav-item">
+                <span class="sidebar-nav-icon">📊</span>
+                Analytics
+            </a>
+            <a href="#" class="sidebar-nav-item">
+                <span class="sidebar-nav-icon">🏥</span>
+                Departments
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="/logout" class="btn-logout">
+                <span>🚪</span> Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="admin-content">
+        <div class="admin-topbar">
+            <div>
+                <h1 class="admin-page-title">Patient Feedback</h1>
+                <p class="admin-page-subtitle">All submitted survey responses</p>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card gold">
+                <div class="stat-label">Total Responses</div>
+                <div class="stat-value">{{ feedbacks | length }}</div>
+                <div class="stat-icon">📋</div>
+            </div>
+            <div class="stat-card blue">
+                <div class="stat-label">Avg Rating</div>
+                <div class="stat-value">
+                    {% if feedbacks %}
+                        {{ "%.1f" | format(feedbacks | map(attribute='rating') | list | sum / feedbacks | length) }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </div>
+                <div class="stat-icon">⭐</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-label">Departments</div>
+                <div class="stat-value">
+                    {{ feedbacks | map(attribute='dept') | list | unique | list | length }}
+                </div>
+                <div class="stat-icon">🏥</div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-card-header">
+                <span class="table-card-title">Submitted Surveys</span>
+                <span class="table-count-badge">{{ feedbacks | length }} records</span>
+            </div>
+            {% if feedbacks %}
+            <table class="feedback-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Patient</th>
+                        <th>Department</th>
+                        <th>Rating</th>
+                        <th>Comments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for f in feedbacks %}
+                    <tr>
+                        <td class="td-date">{{ f.date }}</td>
+                        <td>
+                            <div class="td-patient-name">{{ f.patient_name }}</div>
+                            <div class="td-patient-email">{{ f.patient_email }}</div>
+                        </td>
+                        <td>
+                            {% if f.dept == 'Emergency' %}
+                                <span class="dept-badge dept-emergency">{{ f.dept }}</span>
+                            {% elif f.dept == 'Cardiology' %}
+                                <span class="dept-badge dept-cardiology">{{ f.dept }}</span>
+                            {% elif f.dept == 'Pediatrics' %}
+                                <span class="dept-badge dept-pediatrics">{{ f.dept }}</span>
+                            {% elif f.dept == 'Neurology' %}
+                                <span class="dept-badge dept-neurology">{{ f.dept }}</span>
+                            {% elif f.dept == 'General OPD' %}
+                                <span class="dept-badge dept-opd">{{ f.dept }}</span>
+                            {% else %}
+                                <span class="dept-badge dept-default">{{ f.dept }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="stars-display">
+                                {% for i in range(f.rating) %}★{% endfor %}
+                            </span>
+                            <span class="stars-empty">
+                                {% for i in range(5 - f.rating) %}★{% endfor %}
+                            </span>
+                        </td>
+                        <td class="td-comment">{{ f.comment }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">📭</div>
+                <p>No feedback submitted yet.</p>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

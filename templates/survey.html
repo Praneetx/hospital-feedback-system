@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Feedback | Hospital Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='templates.css') }}">
+</head>
+<body class="survey-page">
+ 
+    <nav class="portal-navbar">
+        <a class="navbar-brand-custom" href="#">
+            <div class="brand-icon">🏥</div>
+            City General Hospital
+        </a>
+        <div class="navbar-user">
+            <div class="navbar-user-avatar">{{ name[0] | upper }}</div>
+            <span class="navbar-user-name">{{ name }}</span>
+        </div>
+    </nav>
+ 
+    <div class="survey-main">
+        <div class="survey-card">
+ 
+            <div class="survey-card-header">
+                <div class="survey-tag">Patient Feedback</div>
+                <h1>Care Experience Survey</h1>
+                <p>Your feedback helps us provide better healthcare services.</p>
+            </div>
+ 
+            <div class="survey-card-body">
+                <form action="/submit_feedback" method="POST">
+ 
+                    <label class="survey-label">Which department did you visit?</label>
+                    <select name="dept" class="survey-select" required>
+                        <option value="" selected disabled>Choose a department...</option>
+                        <option value="Emergency">Emergency Room</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Pediatrics">Pediatrics</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="General OPD">General OPD</option>
+                    </select>
+ 
+                    <label class="survey-label">How would you rate your overall experience?</label>
+                    <div class="star-rating">
+                        <input type="radio" name="rating" value="5" id="star5">
+                        <label for="star5">★</label>
+                        <input type="radio" name="rating" value="4" id="star4">
+                        <label for="star4">★</label>
+                        <input type="radio" name="rating" value="3" id="star3">
+                        <label for="star3">★</label>
+                        <input type="radio" name="rating" value="2" id="star2">
+                        <label for="star2">★</label>
+                        <input type="radio" name="rating" value="1" id="star1" required>
+                        <label for="star1">★</label>
+                    </div>
+ 
+                    <div class="survey-divider"></div>
+ 
+                    <label class="survey-label">Detailed Comments</label>
+                    <textarea
+                        name="comment"
+                        class="survey-textarea"
+                        placeholder="Please describe your visit, staff behavior, or any suggestions..."
+                        required
+                    ></textarea>
+ 
+                    <button type="submit" class="btn-submit-survey">Submit My Feedback</button>
+                    <a href="/logout" class="btn-cancel-link">Cancel and Logout</a>
+ 
+                </form>
+            </div>
+ 
+        </div>
+    </div>
+ 
+</body>
+</html>
