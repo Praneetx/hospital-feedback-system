@@ -1,0 +1,11 @@
+# Hospital Feedback System - Requirements
+# Python 3.10+
+
+# Web Framework
+flask
+
+# Database
+pymongo
+
+# Date/Time (included in Python stdlib, listed for clarity)
+# datetime - built-in, no install needed
